@@ -30,16 +30,22 @@ export default function Services() {
   return (
     <main>
       <section className="page-head">
-        <div className="container">
-          <div className="crumb"><Link to="/">Home</Link><i>/</i>Services</div>
-          <span className="eyebrow">Capabilities &amp; engagement</span>
-          <h1>The same work, seen through connected entry points.</h1>
-          <p className="lede">
-            Clients can engage INPL for a defined piece of work or for the full chain — from
-            diagnosis and policy architecture through implementation, measurement and public
-            communication. The scope should follow the problem, not force the problem into a
-            fixed package.
-          </p>
+        <div className="container page-head-grid">
+          <div>
+            <div className="crumb"><Link to="/">Home</Link><i>/</i>Services</div>
+            <span className="eyebrow">Capabilities &amp; engagement</span>
+            <h1>The same work, seen through connected entry points.</h1>
+            <p className="lede">
+              Clients can engage INPL for a defined piece of work or for the full chain — from
+              diagnosis and policy architecture through implementation, measurement and public
+              communication. The scope should follow the problem, not force the problem into a
+              fixed package.
+            </p>
+          </div>
+          <figure className="page-head-photo reveal">
+            <img src="/img/img01.jpg" alt="INPL field team in a community consultation" />
+            <figcaption>Field consultation, ahead of policy design</figcaption>
+          </figure>
         </div>
       </section>
 
