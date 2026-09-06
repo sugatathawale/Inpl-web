@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/Icons';
 import { useReveal } from '../components/useReveal';
-import { capabilities, steps, models, problems } from '../data/content';
+import { capabilities, steps, models, problems, clientReceives } from '../data/content';
 
 const CLIENTS = [
   {
@@ -156,11 +156,43 @@ export default function Services() {
         </div>
       </section>
 
-      {/* ---------- OWNERSHIP MODEL ---------- */}
+      {/* ---------- WHAT A CLIENT RECEIVES ---------- */}
       <section className="section">
         <div className="container">
           <div className="section-head reveal">
-            <span className="eyebrow">05 · Our operating principle</span>
+            <span className="eyebrow">05 · What a client receives</span>
+            <h2>From conversation to something the institution can use.</h2>
+            <p className="lede">
+              INPL’s work is designed to leave behind usable artefacts, operating clarity and evidence —
+              not simply a presentation that looks complete.
+            </p>
+          </div>
+          {clientReceives.map((l) => (
+            <div className="layer reveal" key={l.layer}>
+              <div className="layer-head">
+                <span className="tagx">{l.layer}</span>
+                <h3>{l.heading}</h3>
+                <p>{l.intro}</p>
+              </div>
+              <div className="layer-items">
+                {l.items.map((it) => (
+                  <div className="layer-item" key={it.num}>
+                    <span className="n">{it.num}</span>
+                    <h4>{it.name}</h4>
+                    <p>{it.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- OWNERSHIP MODEL ---------- */}
+      <section className="section section--paper">
+        <div className="container">
+          <div className="section-head reveal">
+            <span className="eyebrow">06 · Our operating principle</span>
             <h2>The Problem Ownership Model</h2>
             <p className="lede">
               Policy effectiveness is maximised when solutions are not merely designed <em>for</em> a
@@ -209,7 +241,7 @@ export default function Services() {
       <section className="section section--ink">
         <div className="container">
           <div className="section-head reveal">
-            <span className="eyebrow">06 · Who we work with</span>
+            <span className="eyebrow">07 · Who we work with</span>
             <h2>Built for institutions that have to make public decisions work.</h2>
             <p className="lede">
               INPL can work with the institution that owns the mandate, the leadership that needs

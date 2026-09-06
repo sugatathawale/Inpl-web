@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/Icons';
 import { useReveal } from '../components/useReveal';
-import { capabilities, selectedWork, founders } from '../data/content';
+import { capabilities, selectedWork, founders, experience, perspectives } from '../data/content';
 
 const CHAIN = [
   { n: '01', title: 'Voice', sub: 'What people actually experience', cls: '' },
@@ -235,6 +235,65 @@ export default function Home() {
                   {f.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
                 </div>
                 <p className="founder-q">{f.question}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- EXPERIENCE ---------- */}
+      <section className="section">
+        <div className="container">
+          <div className="section-head reveal">
+            <span className="eyebrow">06 · Experience that informs our practice</span>
+            <h2>Experience is useful when it changes how we work.</h2>
+            <p className="lede">
+              The founders bring experience from government, public-sector advisory, research, media and
+              political strategy. These assignments establish prior professional experience — they are
+              intentionally distinguished from INPL’s selected strategic work.
+            </p>
+          </div>
+          <div className="exp-grid">
+            {experience.map((e) => (
+              <article className="exp reveal" key={e.tag}>
+                <span className="exp-tag">{e.tag}</span>
+                <h3>{e.title}</h3>
+                <p>{e.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- PERSPECTIVES ---------- */}
+      <section className="section section--paper">
+        <div className="container">
+          <div className="section-head reveal">
+            <span className="eyebrow">07 · INPL Perspectives</span>
+            <h2>Ideas from the distance between policy and people.</h2>
+            <p className="lede">
+              How INPL thinks — through field notes, policy briefs, governance observations and
+              practical analysis.
+            </p>
+          </div>
+
+          {perspectives.filter((p) => p.featured).map((p) => (
+            <article className="persp-featured reveal" key={p.title}>
+              <div>
+                <span className="eyebrow">{p.kind}</span>
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+              </div>
+              <Link className="btn btn-primary" to="/contact">Read perspective <ArrowRight /></Link>
+            </article>
+          ))}
+
+          <div className="persp-grid">
+            {perspectives.filter((p) => !p.featured).map((p) => (
+              <article className="persp reveal" key={p.title}>
+                <span className="work-kicker">{p.kind}</span>
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
               </article>
             ))}
           </div>

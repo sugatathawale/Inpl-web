@@ -7,7 +7,14 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <div className="brand">
-              <span className="brand-mark">INPL</span>
+              <img
+                className="brand-icon brand-icon--footer"
+                src="/img/logo-icon.png"
+                alt=""
+                width={192}
+                height={192}
+                aria-hidden="true"
+              />
               <span className="brand-text">
                 <span className="brand-name">Impact Niti Policy Lab</span>
                 <span className="brand-sub">Policy · Governance · Strategy</span>
@@ -24,6 +31,7 @@ export default function Footer() {
             <div className="footer-links">
               <Link to="/">Home</Link>
               <Link to="/services">Services</Link>
+              <Link to="/political">Political Strategy</Link>
               <Link to="/gallery">Gallery</Link>
               <Link to="/contact">Contact</Link>
             </div>

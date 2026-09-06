@@ -282,3 +282,136 @@ export const founders: Founder[] = [
     accent: true,
   },
 ];
+
+/* ------------------------------------------------------------------
+   Political Strategy & Advisory — a distinct practice in the source
+   material, spanning the full political cycle rather than a campaign.
+   ------------------------------------------------------------------ */
+
+export interface PoliticalChapter {
+  num: string;
+  title: string;
+  intro: string;
+  services: { name: string; body: string }[];
+}
+
+export const politicalChapters: PoliticalChapter[] = [
+  {
+    num: '01',
+    title: 'Understand the Constituency',
+    intro: 'Research is the starting point for sound political judgement. We build a granular picture of the constituency before recommending where leadership attention, organisation or communication should move.',
+    services: [
+      { name: 'Constituency Research & Surveys', body: 'Household and field surveys, booth-level research, qualitative conversations, focus-group discussions, issue surveys, constituency profiling, spatial mapping and statistical analysis — answering what is changing, where, who is experiencing it and what leadership should do about it.' },
+      { name: 'Constituency & Issue Mapping', body: 'Every constituency has its own political geography. We map local issues, communities, institutions, development priorities, influential stakeholders and areas of public concern — moving strategy from broad assumptions to place-specific decisions.' },
+      { name: 'Political Intelligence', body: 'A continuous process, not a one-time report. We track emerging issues, public sentiment, local developments, stakeholder concerns and narratives — so leadership is informed before a problem becomes a crisis.' },
+    ],
+  },
+  {
+    num: '02',
+    title: 'Read the Political Mindset',
+    intro: 'Good research does not stop at asking what people want. It tries to understand the layers behind an opinion and distinguish durable realities from issues that can change.',
+    services: [
+      { name: 'Long-term realities', body: 'What requires sustained engagement, a deeper understanding of the constituency and realistic expectations about what can change.' },
+      { name: 'Changeable opinions', body: 'What can respond to better communication, improved public experience, issue resolution or a clearer leadership position.' },
+      { name: 'Why the distinction matters', body: 'It determines what needs long-term engagement, where a grievance signals a larger issue, and where strategy should not waste effort. The purpose is not to manipulate opinion — it is to understand it accurately enough to make better decisions.' },
+    ],
+  },
+  {
+    num: '03',
+    title: 'Build the Ground Connection',
+    intro: 'Political strategy becomes meaningful when it reaches households, communities and local institutions. We build systems that keep leadership connected between major political moments.',
+    services: [
+      { name: 'Last-Mile Connectivity', body: 'Structured systems for household outreach, local interactions, issue-based engagement, community meetings and continuous field feedback: Identify → Connect → Understand → Respond → Follow up → Learn.' },
+      { name: 'Ground Intelligence Network', body: 'A leader cannot personally be everywhere. Trained field teams, structured reporting and issue tracking move information from the ground to leadership — turning scattered conversations into organised information.' },
+      { name: 'Karyakarta & Field-Team Capacity', body: 'The existing political organisation is an asset. We strengthen it with training, role clarity, reporting systems and field processes rather than building a parallel structure that disappears after an election.' },
+    ],
+  },
+  {
+    num: '04',
+    title: 'Turn Intelligence into Strategy',
+    intro: 'Research has little value if it does not change a decision. We translate constituency intelligence into a coherent strategic direction.',
+    services: [
+      { name: 'Political Strategy & Advisory', body: 'Research, constituency realities, leadership positioning, organisational capacity and communication brought together into one coherent strategy — deliberately long-term.' },
+      { name: 'Campaign Strategy & Management', body: 'Campaign architecture across strategy, research, field planning, resource planning, scheduling, candidate positioning, team coordination and monitoring — one connected campaign system rather than isolated functions.' },
+      { name: 'War Room & Real-Time Command', body: 'A war room should not simply collect information. It should help leadership see, interpret and act — bringing field inputs, research, media monitoring and issue tracking into one decision-making structure.' },
+    ],
+  },
+  {
+    num: '05',
+    title: 'Build the Leader’s Public Position',
+    intro: 'Public positioning works best when it is connected to real work, a clear leadership proposition and an understanding of how people actually receive information.',
+    services: [
+      { name: 'Leadership & Public Positioning', body: 'A leader’s public identity should be built deliberately, not left to the last headline. We work on the connection between what the leader stands for, works on, what people experience and what the public understands.' },
+      { name: 'Political Communication', body: 'The right message, for the right audience, at the right moment, grounded in something real — across public messaging, digital, regional communication and rapid response, with a strong Marathi and regional-language orientation where the constituency demands it.' },
+      { name: 'Youth & First-Time Voter Engagement', body: 'Young citizens are not a demographic checkbox. We design engagement around the issues and platforms through which younger citizens actually encounter public life — emphasising conversation, listening and authenticity.' },
+    ],
+  },
+  {
+    num: '06',
+    title: 'Stay After the Election',
+    intro: 'The strongest political capability is one that continues to learn and advise after the campaign has ended.',
+    services: [
+      { name: 'Governance-to-Political Connect', body: 'Winning changes the responsibility. Our approach extends into the period between elections — connecting governance priorities, public communication, constituency feedback and political intelligence.' },
+      { name: 'Issue & Grievance Intelligence', body: 'Not every complaint is a political issue; not every political issue begins as a complaint. We help leadership identify patterns across field feedback and distinguish individual cases from constituency-level concerns.' },
+      { name: 'Standing Advisory', body: 'Political consulting should not disappear after counting day. Long-term advisory across intelligence, constituency strategy, organisation, positioning and communication — a standing capability around the leader.' },
+    ],
+  },
+];
+
+export const politicalModel: { step: string; body: string }[] = [
+  { step: 'Listen', body: 'Capture what people are saying.' },
+  { step: 'Understand', body: 'Combine research, field intelligence and political context.' },
+  { step: 'Strategise', body: 'Convert intelligence into leadership decisions.' },
+  { step: 'Organise', body: 'Strengthen the people and systems that operate on the ground.' },
+  { step: 'Communicate', body: 'Make leadership, issues and action understandable.' },
+  { step: 'Adapt', body: 'Learn continuously from what happens in the constituency.' },
+];
+
+/* Ground intelligence loop — survey to street. */
+export const groundLoop: { num: string; title: string; body: string }[] = [
+  { num: '01', title: 'Survey', body: 'Quantitative and qualitative surveys to establish the public baseline and identify priority issues.' },
+  { num: '02', title: 'Map', body: 'Constituency, demographic, geographic, stakeholder and issue mapping to reveal where attention is needed.' },
+  { num: '03', title: 'Listen', body: 'Field conversations, local networks, digital signals and rapid feedback to understand changing sentiment.' },
+  { num: '04', title: 'Connect', body: 'Structured last-mile channels through field teams, public interactions, grievance pathways and community engagement.' },
+  { num: '05', title: 'Advise', body: 'Convert evidence into concise issue briefs, leadership notes, communication priorities and strategic options.' },
+  { num: '06', title: 'Learn', body: 'Track what changed, test responses, capture feedback and refine the political and public-service strategy.' },
+];
+
+/* Prior professional experience — deliberately distinguished from INPL work. */
+export const experience: { tag: string; title: string; body: string }[] = [
+  { tag: 'Government & CMO', title: 'Building the machinery inside the state', body: 'Leadership experience includes work associated with the Chief Minister’s Government Scheme Coordination & Assistance Cell, including institutional structure, strategic direction, technology ecosystem and citizen-welfare initiatives.' },
+  { tag: 'Investment & Public Sector', title: 'Investment promotion and industrial policy', body: 'Before INPL, leadership worked in a Big Four advisory environment on assignments involving the Meghalaya Economic Growth Accelerator and MIDC Maharashtra — economic development, investment promotion and public relations.' },
+  { tag: 'Welfare & Delivery', title: 'Understanding the last mile', body: 'Beneficiary mapping, camp-based enrolment, documentation support and public-service delivery programmes across Maharashtra, building practical understanding of where citizens encounter delivery barriers.' },
+  { tag: 'Political Strategy', title: 'Understanding the constituency', body: 'Through prior political consulting and the Pranetaa practice, leadership has worked across constituency research, campaign management, grassroots mobilisation, public image, digital communication and quantitative/spatial analysis.' },
+];
+
+/* INPL Perspectives — published thinking. */
+export const perspectives: { kind: string; title: string; body: string; featured?: boolean }[] = [
+  { kind: 'Featured perspective', title: 'The Scheme Was Sanctioned. So Why Hasn’t It Worked?', body: 'What happens between administrative approval and citizen receipt — and why implementation gaps are often created long before the first beneficiary walks into a service centre.', featured: true },
+  { kind: 'Field Notes', title: 'The Last Mile Is Not a Logistics Problem', body: 'Why behaviour, documentation and trust can matter as much as infrastructure.' },
+  { kind: 'Public Trust', title: 'When the Citizen Doesn’t Know Who Delivered the Benefit', body: 'Why attribution is an overlooked part of public service delivery.' },
+];
+
+/* What a client receives — decision and delivery layers. */
+export const clientReceives: { layer: string; heading: string; intro: string; items: { num: string; name: string; body: string }[] }[] = [
+  {
+    layer: 'Decision layer',
+    heading: 'Make the problem legible.',
+    intro: 'We help leadership and institutions see the problem clearly enough to decide what should happen next.',
+    items: [
+      { num: '01', name: 'Evidence', body: 'Ground and stakeholder evidence organised around the decision.' },
+      { num: '02', name: 'Options', body: 'Alternative interventions, trade-offs, feasibility and risks.' },
+      { num: '03', name: 'Architecture', body: 'Roles, workflows, resources and measurement logic.' },
+    ],
+  },
+  {
+    layer: 'Delivery layer',
+    heading: 'Make the solution executable.',
+    intro: 'We translate strategy into the practical systems that determine whether people can actually access and receive it.',
+    items: [
+      { num: '01', name: 'Access', body: 'Eligibility, documentation, enrolment and service pathways.' },
+      { num: '02', name: 'Execution', body: 'Frontline roles, capacity, coordination and escalation.' },
+      { num: '03', name: 'Learning', body: 'Feedback, verification and iteration built into delivery.' },
+    ],
+  },
+];

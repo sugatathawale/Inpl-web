@@ -4,8 +4,9 @@ import { NavLink, Link } from 'react-router-dom';
 const LINKS = [
   { to: '/', label: 'Home', num: '01' },
   { to: '/services', label: 'Services', num: '02' },
-  { to: '/gallery', label: 'Gallery', num: '03' },
-  { to: '/contact', label: 'Contact', num: '04' },
+  { to: '/political', label: 'Political', num: '03' },
+  { to: '/gallery', label: 'Gallery', num: '04' },
+  { to: '/contact', label: 'Contact', num: '05' },
 ];
 
 export default function Nav() {
@@ -37,7 +38,14 @@ export default function Nav() {
 
   const brand = (
     <>
-      <span className="brand-mark">INPL</span>
+      <img
+        className="brand-icon"
+        src="/img/logo-icon.png"
+        alt=""
+        width={192}
+        height={192}
+        aria-hidden="true"
+      />
       <span className="brand-text">
         <span className="brand-name">Impact Niti Policy Lab</span>
         <span className="brand-sub">Policy · Governance · Strategy</span>
