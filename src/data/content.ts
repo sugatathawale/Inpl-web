@@ -259,29 +259,44 @@ export interface Founder {
   initials: string;
   name: string;
   role: string;
+  lens: string;
   bio: string;
   tags: string[];
   question: string;
   accent?: boolean;
 }
 
+/* Bios are verbatim from the source. The source describes prior assignments
+   collectively ("leadership experience includes…") and never attributes a
+   given assignment to a named founder, so neither do we — that experience
+   lives in `experience` below, unattributed, exactly as written. */
 export const founders: Founder[] = [
   {
-    initials: 'PR', name: 'Prashant Rathod',
-    role: 'Founder · Policy · Governance · Communications',
-    bio: 'Prashant brings together public policy, governance, public-service delivery, public relations and political consulting — bringing policy thinking together with the communication and political context in which public work is understood and acted upon.',
-    tags: ['Maharashtra', 'Meghalaya', 'Welfare & delivery', 'Governance'],
-    question: '“How do we turn a public problem into policy that an institution can execute?”',
+    initials: 'PR',
+    name: 'Prashant Rathod',
+    role: 'Founder · Policy · Governance · PR · Communications · Political Consulting',
+    lens: 'The policy lens',
+    bio: 'Prashant brings together public policy, governance, public-service delivery, public relations, communications and political consulting. His portfolio spans institutional problem-solving, stakeholder engagement, public narratives and field-facing programmes — bringing policy thinking together with the communication and political context in which public work is understood and acted upon.',
+    tags: ['Maharashtra', 'Meghalaya', 'Welfare & delivery', 'Economic development', 'Governance'],
+    question: 'How do we turn a public problem into policy that an institution can execute?',
   },
   {
-    initials: 'VD', name: 'Vishal Dole',
-    role: 'Founder · Electoral Management · Strategy · Research',
+    initials: 'VD',
+    name: 'Vishal Dole',
+    role: 'Founder · Electoral Management · Political Strategy · Research · Communication',
+    lens: 'The ground lens',
     bio: 'Vishal brings together electoral systems, field research, political strategy and public communication — combining quantitative evidence with an understanding of how issues are experienced and communicated on the ground.',
-    tags: ['Electoral systems', 'Constituency research', 'Data & surveys', 'Communication'],
-    question: '“How will that policy be experienced, understood and responded to on the ground?”',
+    tags: ['Maharashtra', 'Electoral systems', 'Constituency research', 'Data & surveys', 'Communication'],
+    question: 'How will that policy be experienced, understood and responded to on the ground?',
     accent: true,
   },
 ];
+
+export const foundersSynthesis = {
+  heading: 'Two lenses. One public problem.',
+  intro: 'The firm’s perspective is built from these different journeys — not from treating every previous assignment as an INPL project.',
+  closing: 'What happens when we solve both questions together?',
+};
 
 /* ------------------------------------------------------------------
    Political Strategy & Advisory — a distinct practice in the source
@@ -380,8 +395,8 @@ export const groundLoop: { num: string; title: string; body: string }[] = [
 /* Prior professional experience — deliberately distinguished from INPL work. */
 export const experience: { tag: string; title: string; body: string }[] = [
   { tag: 'Government & CMO', title: 'Building the machinery inside the state', body: 'Leadership experience includes work associated with the Chief Minister’s Government Scheme Coordination & Assistance Cell, including institutional structure, strategic direction, technology ecosystem and citizen-welfare initiatives.' },
-  { tag: 'Investment & Public Sector', title: 'Investment promotion and industrial policy', body: 'Before INPL, leadership worked in a Big Four advisory environment on assignments involving the Meghalaya Economic Growth Accelerator and MIDC Maharashtra — economic development, investment promotion and public relations.' },
-  { tag: 'Welfare & Delivery', title: 'Understanding the last mile', body: 'Beneficiary mapping, camp-based enrolment, documentation support and public-service delivery programmes across Maharashtra, building practical understanding of where citizens encounter delivery barriers.' },
+  { tag: 'Investment & Public Sector', title: 'Investment promotion and industrial policy', body: 'Before INPL, leadership worked in a Big Four advisory environment on assignments involving the Meghalaya Economic Growth Accelerator and MIDC Maharashtra, including economic development, investment promotion and public relations.' },
+  { tag: 'Welfare & Delivery', title: 'Understanding the last mile', body: 'Leadership experience includes beneficiary mapping, camp-based enrolment, documentation support and public-service delivery programmes across Maharashtra, building practical understanding of where citizens encounter delivery barriers.' },
   { tag: 'Political Strategy', title: 'Understanding the constituency', body: 'Through prior political consulting and the Pranetaa practice, leadership has worked across constituency research, campaign management, grassroots mobilisation, public image, digital communication and quantitative/spatial analysis.' },
 ];
 

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/Icons';
 import { useReveal } from '../components/useReveal';
-import { capabilities, selectedWork, founders, experience, perspectives } from '../data/content';
+import { capabilities, selectedWork, founders, foundersSynthesis, experience, perspectives } from '../data/content';
 
 const CHAIN = [
   { n: '01', title: 'Voice', sub: 'What people actually experience', cls: '' },
@@ -216,7 +216,9 @@ export default function Home() {
             <h2>Two founders. Different journeys. One view of public problems.</h2>
             <p className="lede">
               Two complementary professional lenses shape INPL: public policy and governance on one
-              side; electoral systems, field research, political strategy and communication on the other.
+              side; electoral systems, field research, political strategy and communication on the
+              other. Their combined experience is presented as a portfolio of problem-solving across
+              regions, sectors and public contexts.
             </p>
           </div>
 
@@ -229,14 +231,31 @@ export default function Home() {
                     <h3>{f.name}</h3>
                     <span className="founder-role">{f.role}</span>
                   </div>
+                  <span className="founder-lens">{f.lens}</span>
                 </div>
-                <p>{f.bio}</p>
+
+                <p className="founder-bio">{f.bio}</p>
+
                 <div className="tags">
                   {f.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
                 </div>
-                <p className="founder-q">{f.question}</p>
+
+                <p className="founder-q">
+                  <em>{f.initials === 'PR' ? 'Prashant' : 'Vishal'} asks</em>
+                  “{f.question}”
+                </p>
               </article>
             ))}
+          </div>
+
+          {/* The two lenses resolve into the firm's own question. */}
+          <div className="synthesis reveal">
+            <span className="eyebrow">{foundersSynthesis.heading}</span>
+            <p className="synthesis-intro">{foundersSynthesis.intro}</p>
+            <p className="synthesis-q">
+              <span>INPL asks</span>
+              {foundersSynthesis.closing}
+            </p>
           </div>
         </div>
       </section>
@@ -248,9 +267,10 @@ export default function Home() {
             <span className="eyebrow">06 · Experience that informs our practice</span>
             <h2>Experience is useful when it changes how we work.</h2>
             <p className="lede">
-              The founders bring experience from government, public-sector advisory, research, media and
-              political strategy. These assignments establish prior professional experience — they are
-              intentionally distinguished from INPL’s selected strategic work.
+              The founders bring experience from government, public-sector advisory, research, media
+              and political strategy. These assignments establish the practitioners’ prior
+              professional experience and perspective — they are intentionally distinguished from
+              INPL’s selected strategic work.
             </p>
           </div>
           <div className="exp-grid">
