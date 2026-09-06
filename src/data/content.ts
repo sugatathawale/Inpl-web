@@ -1,0 +1,284 @@
+/* Single source of truth for INPL site content. */
+
+export interface Capability {
+  id: string;
+  num: string;
+  title: string;
+  tagline: string;
+  body: string;
+  produces: string;
+  entry: string;
+}
+
+export const capabilities: Capability[] = [
+  {
+    id: 'policy-design',
+    num: '01',
+    title: 'Policy Design & Governance',
+    tagline: 'Turn public problems into workable policy and governance frameworks that can move through institutions.',
+    body: 'From problem framing to scheme architecture, concept notes, DPRs, governance frameworks and decision-ready policy documents that an institution can actually sanction.',
+    produces: 'Scheme architecture · Concept notes · DPRs · Cabinet notes · GR analysis · Budget translation',
+    entry: '“We have an idea. How do we turn it into a workable policy?”',
+  },
+  {
+    id: 'delivery',
+    num: '02',
+    title: 'Delivery & Last-Mile Execution',
+    tagline: 'Design the systems that take a policy from approval to actual citizen access and receipt.',
+    body: 'From institutional roles and workflows to accountability, coordination and operating systems that make public action easier to execute on the ground.',
+    produces: 'Beneficiary saturation · Camp models · Seva Kendra · Cadre capacity · Documentation · Grievance loops',
+    entry: '“The scheme exists. Why isn’t it reaching everyone?”',
+  },
+  {
+    id: 'research',
+    num: '03',
+    title: 'Research, Data & Impact',
+    tagline: 'Combine field evidence and quantitative analysis to understand what is changing and why.',
+    body: 'From PRA and FGDs to citizen surveys, spatial and quantitative analysis, monitoring frameworks and the evidence needed for course correction.',
+    produces: 'PRA · FGDs · Citizen surveys · Constituency mapping · Impact assessment · M&E',
+    entry: '“We have data. What are people actually experiencing?”',
+  },
+  {
+    id: 'political',
+    num: '04',
+    title: 'Communication & Political Strategy',
+    tagline: 'Connect public delivery with strategic communication, leadership positioning and citizen understanding.',
+    body: 'From stakeholder and issue mapping to public communication, leadership positioning, awareness, digital systems and narrative measurement.',
+    produces: 'Leader positioning · Public connect · Awareness campaigns · Digital war rooms · Narrative measurement',
+    entry: '“People don’t understand what the initiative is doing.”',
+  },
+  {
+    id: 'pr',
+    num: '05',
+    title: 'Public Relations & Strategic Communications',
+    tagline: 'Build public understanding, institutional credibility and leadership communication around important public work.',
+    body: 'Communication designed around actual public needs, institutional intent and the citizen journey — not communication for its own sake.',
+    produces: 'PR strategy · Media relations · Leadership communication · Public narrative · Stakeholder communication',
+    entry: '“The work is real, but the public understanding is not.”',
+  },
+  {
+    id: 'capacity',
+    num: '06',
+    title: 'Capacity Building & Institutional Strengthening',
+    tagline: 'Strengthen the people, processes and institutions that must carry a programme forward after the intervention.',
+    body: 'We strengthen the existing organisation with training, role clarity, reporting systems and process design rather than building a parallel structure that disappears.',
+    produces: 'Training programmes · Frontline capacity · Leadership development · Process design · Toolkits & SOPs',
+    entry: '“The programme is good, but the machinery is fragmented.”',
+  },
+];
+
+export interface Step {
+  tag: string;
+  title: string;
+  body: string;
+  output: string;
+}
+
+export const steps: Step[] = [
+  { tag: '01 · Diagnose', title: 'Understand & Own', body: 'Field surveys, stakeholder mapping and focus groups establish the problem as people experience it — building local ownership from the first week.', output: 'Diagnostic Report' },
+  { tag: '02 · Co-create', title: 'Build the response', body: 'Design-thinking workshops bring communities, practitioners and institutions into the same solution process, rather than a review meeting.', output: 'Solution Blueprint' },
+  { tag: '03 · Plan', title: 'Make it executable', body: 'DPRs, financial modelling, feasibility and risk planning turn the proposition into an executable plan.', output: 'Bankable Project Plan' },
+  { tag: '04 · Execute', title: 'Take it to the field', body: 'Implementation management and continuous capacity building translate the plan into actual delivery.', output: 'Rollout & Cadre' },
+  { tag: '05 · Monitor', title: 'Learn & iterate', body: 'Real-time delivery data, field verification and social audits reveal where the system needs to adapt.', output: 'Adaptive Policy' },
+  { tag: '06 · Amplify', title: 'Institutionalise', body: 'Communication, leadership visibility and institutionalisation help useful work scale without losing credibility.', output: 'Scale & Visibility' },
+];
+
+export interface Model {
+  num: string;
+  title: string;
+  desc: string;
+  items: string[];
+  output: string;
+}
+
+export const models: Model[] = [
+  { num: '01', title: 'Diagnose', desc: 'For problems that are visible but not yet properly understood.', items: ['Field research', 'Stakeholder mapping', 'Delivery-gap analysis', 'Diagnostic synthesis'], output: 'Diagnostic & priority map' },
+  { num: '02', title: 'Design', desc: 'For ideas that need to become feasible institutional propositions.', items: ['Policy architecture', 'Concept notes', 'DPRs & financial logic', 'Implementation design'], output: 'Decision-ready blueprint' },
+  { num: '03', title: 'Deliver', desc: 'For programmes where execution and citizen access are the constraint.', items: ['Rollout architecture', 'Capacity building', 'Camp / access models', 'Delivery tracking'], output: 'Delivery system & dashboard logic' },
+  { num: '04', title: 'Transform', desc: 'For institutions that need an integrated intervention across the chain.', items: ['Diagnosis + design', 'Implementation support', 'Monitoring & learning', 'Strategic communication'], output: 'Integrated policy-to-impact architecture' },
+];
+
+export interface Problem {
+  tag: string;
+  quote: string;
+  body: string;
+  flow: string;
+}
+
+export const problems: Problem[] = [
+  { tag: 'Policy', quote: 'We have an idea. How do we turn it into a workable policy?', body: 'Move from problem definition to policy architecture, institutional roles, feasibility and decision-ready documentation.', flow: 'Diagnostic → Concept → DPR' },
+  { tag: 'Delivery', quote: 'The scheme exists. Why isn’t it reaching everyone?', body: 'Find the friction between eligibility, access, documentation, frontline systems and actual receipt.', flow: 'Map → Enable → Deliver → Verify' },
+  { tag: 'Intelligence', quote: 'We have data. What are people actually experiencing?', body: 'Combine field research, stakeholder intelligence, quantitative evidence and structured feedback to inform decisions.', flow: 'Field evidence → Analysis → Brief' },
+  { tag: 'Institution', quote: 'The programme is good, but the machinery is fragmented.', body: 'Clarify roles, workflows, coordination mechanisms, capacity requirements and accountability loops.', flow: 'Operating model → Roles → Cadre' },
+  { tag: 'Communication', quote: 'People don’t understand what the initiative is doing.', body: 'Build communication around actual public needs, institutional intent and the citizen journey.', flow: 'Audience → Narrative → Channels' },
+  { tag: 'Measurement', quote: 'We can report activity. Can we prove what changed?', body: 'Build measurement around access, receipt, verification, feedback, attribution and outcomes that can be credibly evidenced.', flow: 'Baseline → Track → Verify → Learn' },
+];
+
+export interface Work {
+  kicker: string;
+  title: string;
+  body: string;
+  status: string;
+  cover: { type: 'img'; src: string } | { type: 'art'; variant: string };
+}
+
+export const selectedWork: Work[] = [
+  { kicker: 'Political Consulting · Operating System', title: 'CivicOS', body: 'A proposed full-stack political operating system for constituency engagement, field intelligence, governance facilitation and strategic leadership support.', status: 'Strategic framework', cover: { type: 'img', src: '/img/img10.jpg' } },
+  { kicker: 'AI · Pune · Blueprint', title: 'Project AI-Mpower', body: 'A strategic communications blueprint positioning Pune as a hub of AI literacy, with audience-specific engagement for students, MSMEs and professionals.', status: 'Proposal', cover: { type: 'art', variant: 'pattern-a' } },
+  { kicker: 'Public Health · Governance', title: 'VISHWAS', body: 'A proposed integrated public-health accountability and citizen-connect system linking ground intelligence, service delivery, feedback and communication.', status: 'Proposal', cover: { type: 'art', variant: 'pattern-b' } },
+  { kicker: 'Agriculture · Odisha', title: 'Project Utkarsh', body: 'A 12-month implementation blueprint for animal husbandry, built around doorstep delivery, mobile solution camps, training and real-time monitoring.', status: 'Implementation plan', cover: { type: 'art', variant: 'pattern-c' } },
+  { kicker: 'Entrepreneurship · Maharashtra', title: 'Mukhyamantri Udyam Prabhodhini', body: 'An end-to-end entrepreneurship ecosystem proposal built around outreach, skills, technical assistance, market access and continuous evolution.', status: 'Policy proposal', cover: { type: 'art', variant: 'pattern-d' } },
+  { kicker: 'Political Intelligence · Institutional Design', title: 'State Political Insight Bureau', body: 'A proposed non-electoral intelligence architecture combining field research, digital listening, rapid sentiment capture and decision-ready briefings.', status: 'Concept note', cover: { type: 'art', variant: 'pattern-e' } },
+];
+
+export type GalleryCategory = 'field' | 'concept' | 'data' | 'comms' | 'workshop' | 'institution';
+
+export interface GalleryItem {
+  size: '' | 'wide' | 'full';
+  category: GalleryCategory;
+  cover: { type: 'img'; src: string } | { type: 'art'; variant: string };
+  kicker: string;
+  title: string;
+  blurb: string;
+  detail: string;
+  meta: [string, string][];
+}
+
+export const galleryItems: GalleryItem[] = [
+  {
+    size: 'wide', category: 'field', cover: { type: 'img', src: '/img/img01.jpg' },
+    kicker: 'Field · Community consultation', title: 'Listen before you design',
+    blurb: 'Communities are not a validation step. They are the starting point for understanding the problem.',
+    detail: 'Before a single line of policy architecture is drafted, INPL sits with the people who will live under it. Structured field surveys, stakeholder mapping and focus-group discussions establish the problem as people actually experience it — not as it appears in an administrative file. This is what builds local ownership from the first week of an engagement.',
+    meta: [['Stage', '01 · Understand & Own'], ['Deliverable', 'Diagnostic Report']],
+  },
+  {
+    size: '', category: 'workshop', cover: { type: 'img', src: '/img/img05.jpg' },
+    kicker: 'Co-creation · Design workshop', title: 'Translate evidence into design',
+    blurb: 'Field observations, administrative constraints and data become a decision-ready proposition.',
+    detail: 'Design-thinking workshops bring communities, practitioners and institutions into the same room and the same solution process — rather than presenting a finished plan for review. The output is a solution blueprint that carries both administrative feasibility and ground credibility.',
+    meta: [['Stage', '02 · Co-create'], ['Deliverable', 'Solution Blueprint']],
+  },
+  {
+    size: '', category: 'data', cover: { type: 'img', src: '/img/img07.jpg' },
+    kicker: 'Data · Monitoring systems', title: 'Measure what reaches people',
+    blurb: 'Delivery needs evidence, feedback and learning — not only an activity report.',
+    detail: 'We build monitoring around access, receipt, verification, feedback and attribution. Real-time delivery data, field verification and social audits reveal where a system needs to adapt — so a policy can correct itself while it is still running.',
+    meta: [['Stage', '05 · Monitor & Iterate'], ['Deliverable', 'Adaptive Policy']],
+  },
+  {
+    size: '', category: 'data', cover: { type: 'img', src: '/img/img09.jpg' },
+    kicker: 'Evidence · Analysis & reporting', title: 'The evidence base for a decision',
+    blurb: 'Quantitative analysis, survey findings and spatial mapping organised around the decision that has to be made.',
+    detail: 'Research has little value if it does not change a decision. We organise field evidence, citizen surveys and quantitative analysis into concise issue briefs and leadership notes — answering what is changing, where, who is experiencing it and what leadership should do about it.',
+    meta: [['Capability', 'Research, Data & Impact'], ['Method', 'PRA · FGDs · Surveys']],
+  },
+  {
+    size: '', category: 'field', cover: { type: 'img', src: '/img/img06.jpg' },
+    kicker: 'Last mile · Doorstep delivery', title: 'Design for delivery',
+    blurb: 'The operational layer matters: access, frontline capacity, documentation and implementation.',
+    detail: 'A scheme can be sanctioned and still remain inaccessible. We map the friction between eligibility, documentation, frontline systems and actual receipt — then design camp models, Seva Kendra pathways and cadre capacity so the benefit reaches the intended person.',
+    meta: [['Capability', 'Delivery & Last-Mile Execution'], ['Focus', 'Identify → Enable → Deliver']],
+  },
+  {
+    size: '', category: 'comms', cover: { type: 'img', src: '/img/img08.jpg' },
+    kicker: 'Communication · Public connect', title: 'Make public work understandable',
+    blurb: 'Communication built around public needs and the citizen journey — not communication for its own sake.',
+    detail: 'Attribution is an overlooked part of public service delivery. When a citizen does not know what they received, from which scheme and why, delivery has happened but public value has not been registered. We build narrative strategy, public connect and communication systems around what was actually delivered.',
+    meta: [['Capability', 'Communication & Political Strategy'], ['Focus', 'Audience → Narrative → Channels']],
+  },
+  {
+    size: '', category: 'institution', cover: { type: 'img', src: '/img/img04.jpg' },
+    kicker: 'Institutions · Governance', title: 'Where decisions get sanctioned',
+    blurb: 'Budget, authority, administrative reach and the policy frameworks that determine what can actually be approved.',
+    detail: 'Institutions are the problem brokers in our operating model — they hold budget, authority and administrative reach. INPL’s translation work turns lived experience into administrative language that an institution can act on, and administrative intent into something people can actually use.',
+    meta: [['Model', 'Problem Ownership'], ['Role', 'Problem brokers']],
+  },
+  {
+    size: 'wide', category: 'concept', cover: { type: 'art', variant: 'f' },
+    kicker: 'Concept · Political operating system', title: 'CivicOS',
+    blurb: 'A proposed full-stack political operating system for constituency engagement, field intelligence, governance facilitation and strategic leadership support.',
+    detail: 'CivicOS is a strategic framework — presented as a proposal, not an implemented programme. It brings systematic constituency engagement, ground intelligence, governance facilitation and communication into one connected operating system, so political capability becomes continuous rather than episodic.',
+    meta: [['Status', 'Strategic framework'], ['Domain', 'Political consulting']],
+  },
+  {
+    size: '', category: 'concept', cover: { type: 'art', variant: 'a' },
+    kicker: 'Concept · AI · Pune', title: 'Project AI-Mpower',
+    blurb: 'A strategic communications blueprint positioning Pune as a hub of AI literacy and adoption.',
+    detail: 'An audience-specific engagement blueprint for students, MSMEs, professionals and the wider community — built around content strategy and AI literacy rather than a single campaign moment.',
+    meta: [['Status', 'Proposal'], ['Domain', 'AI literacy · Content strategy']],
+  },
+  {
+    size: '', category: 'concept', cover: { type: 'art', variant: 'b' },
+    kicker: 'Concept · Public health', title: 'VISHWAS',
+    blurb: 'A proposed integrated public-health accountability and citizen-connect system.',
+    detail: 'VISHWAS links ground intelligence, service delivery, feedback, data and communication into a single health-governance loop — so accountability is evidenced rather than asserted.',
+    meta: [['Status', 'Proposal'], ['Domain', 'Health governance']],
+  },
+  {
+    size: '', category: 'concept', cover: { type: 'art', variant: 'c' },
+    kicker: 'Concept · Agriculture · Odisha', title: 'Project Utkarsh',
+    blurb: 'A 12-month implementation blueprint for animal husbandry built around doorstep delivery.',
+    detail: 'Utkarsh sets out mobile solution camps, training and real-time monitoring across a twelve-month rollout — an implementation plan built around last-mile delivery and data.',
+    meta: [['Status', 'Implementation plan'], ['Domain', 'Last-mile delivery']],
+  },
+  {
+    size: '', category: 'concept', cover: { type: 'art', variant: 'd' },
+    kicker: 'Concept · Entrepreneurship', title: 'Mukhyamantri Udyam Prabhodhini',
+    blurb: 'An end-to-end entrepreneurship ecosystem proposal built on a six-pillar model.',
+    detail: 'The proposal spans outreach, skills, technical assistance, narrative change, market access and continuous evolution — designed as an ecosystem rather than a training scheme.',
+    meta: [['Status', 'Policy proposal'], ['Domain', 'Entrepreneurship · Maharashtra']],
+  },
+  {
+    size: '', category: 'concept', cover: { type: 'art', variant: 'e' },
+    kicker: 'Concept · Political intelligence', title: 'State Political Insight Bureau',
+    blurb: 'A proposed non-electoral intelligence architecture for decision-ready briefings.',
+    detail: 'The Bureau combines field research, digital listening, rapid sentiment capture and structured briefings — designed as a standing institutional capability rather than an election-time war room.',
+    meta: [['Status', 'Concept note'], ['Domain', 'Institutional design']],
+  },
+  {
+    size: 'wide', category: 'concept', cover: { type: 'art', variant: 'g' },
+    kicker: 'Framework · Inclusive growth', title: 'The People’s Narrative / Amplify Equity',
+    blurb: 'An adaptable framework for amplifying marginalised voices through community-owned media and participation.',
+    detail: 'The framework builds participation, evidence and institutional engagement around community-owned media — so that amplification is structural rather than performative, and voices reach the institutions that make decisions.',
+    meta: [['Status', 'Strategic framework'], ['Domain', 'Inclusive growth · Community voice']],
+  },
+];
+
+export const galleryFilters: { id: 'all' | GalleryCategory; label: string }[] = [
+  { id: 'all', label: 'All work' },
+  { id: 'field', label: 'Field & last mile' },
+  { id: 'concept', label: 'Strategic concepts' },
+  { id: 'data', label: 'Evidence & data' },
+  { id: 'comms', label: 'Communication' },
+  { id: 'workshop', label: 'Co-creation' },
+  { id: 'institution', label: 'Institutions' },
+];
+
+export interface Founder {
+  initials: string;
+  name: string;
+  role: string;
+  bio: string;
+  tags: string[];
+  question: string;
+  accent?: boolean;
+}
+
+export const founders: Founder[] = [
+  {
+    initials: 'PR', name: 'Prashant Rathod',
+    role: 'Founder · Policy · Governance · Communications',
+    bio: 'Prashant brings together public policy, governance, public-service delivery, public relations and political consulting — bringing policy thinking together with the communication and political context in which public work is understood and acted upon.',
+    tags: ['Maharashtra', 'Meghalaya', 'Welfare & delivery', 'Governance'],
+    question: '“How do we turn a public problem into policy that an institution can execute?”',
+  },
+  {
+    initials: 'VD', name: 'Vishal Dole',
+    role: 'Founder · Electoral Management · Strategy · Research',
+    bio: 'Vishal brings together electoral systems, field research, political strategy and public communication — combining quantitative evidence with an understanding of how issues are experienced and communicated on the ground.',
+    tags: ['Electoral systems', 'Constituency research', 'Data & surveys', 'Communication'],
+    question: '“How will that policy be experienced, understood and responded to on the ground?”',
+    accent: true,
+  },
+];

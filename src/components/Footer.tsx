@@ -1,0 +1,61 @@
+import { Link } from 'react-router-dom';
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div>
+            <div className="brand">
+              <span className="brand-mark">INPL</span>
+              <span className="brand-text">
+                <span className="brand-name">Impact Niti Policy Lab</span>
+                <span className="brand-sub">Policy · Governance · Strategy</span>
+              </span>
+            </div>
+            <p className="footer-about">
+              We close the distance between the file and the field — from voice to decision,
+              from policy to delivery, from delivery to impact.
+            </p>
+          </div>
+
+          <div>
+            <h4>Pages</h4>
+            <div className="footer-links">
+              <Link to="/">Home</Link>
+              <Link to="/services">Services</Link>
+              <Link to="/gallery">Gallery</Link>
+              <Link to="/contact">Contact</Link>
+            </div>
+          </div>
+
+          <div>
+            <h4>Capabilities</h4>
+            <div className="footer-links">
+              <Link to="/services#policy-design">Policy Design</Link>
+              <Link to="/services#delivery">Last-Mile Delivery</Link>
+              <Link to="/services#research">Research &amp; Impact</Link>
+              <Link to="/services#political">Political Strategy</Link>
+            </div>
+          </div>
+
+          <div>
+            <h4>Positioning</h4>
+            <div className="footer-links">
+              <span>We close the distance between the file and the field.</span>
+              <span>We measure receipt, not sanction.</span>
+              <span>Co-create · Execute · Amplify</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Impact Niti Policy Lab</span>
+          <span className="footer-note">
+            Proposal status is stated explicitly; no implementation or outcomes are implied.
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}
