@@ -42,7 +42,7 @@ export default function Political() {
       </section>
 
       {/* ---------- WHAT WE BELIEVE ---------- */}
-      <section className="section">
+      <section className="section" id="chapters">
         <div className="container">
           <div className="pol-belief reveal">
             <span className="kicker">What we believe</span>
@@ -57,7 +57,7 @@ export default function Political() {
             <p className="closer">The campaign may have a beginning and an end. Political leadership does not.</p>
           </div>
 
-          <div className="section-head reveal">
+          <div className="section-head reveal" id="intelligence">
             <span className="eyebrow">01 · The practice</span>
             <h2>Six chapters across the political cycle.</h2>
             <p className="lede">
@@ -110,7 +110,7 @@ export default function Political() {
       </section>
 
       {/* ---------- LEADERSHIP SERVICES ---------- */}
-      <section className="section">
+      <section className="section" id="leadership">
         <div className="container">
           <div className="section-head reveal">
             <span className="eyebrow">02 · Political leadership</span>
@@ -134,7 +134,7 @@ export default function Political() {
       </section>
 
       {/* ---------- GROUND INTELLIGENCE LOOP ---------- */}
-      <section className="section section--paper">
+      <section className="section section--paper" id="ground">
         <div className="container">
           <div className="section-head reveal">
             <span className="eyebrow">03 · Ground intelligence &amp; connectivity</span>

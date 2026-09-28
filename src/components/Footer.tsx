@@ -16,34 +16,35 @@ export default function Footer() {
                 aria-hidden="true"
               />
               <span className="brand-text">
-                <span className="brand-name">Impact Niti Policy Lab</span>
-                <span className="brand-sub">Policy · Governance · Strategy</span>
+                <span className="brand-name">INPL</span>
+                <span className="brand-sub">Policy · Governance · Political Strategy</span>
               </span>
             </div>
             <p className="footer-about">
-              We close the distance between the file and the field — from voice to decision,
-              from policy to delivery, from delivery to impact.
+              From voice to decision. From policy to delivery. From delivery to impact.
+              We close the distance between the file and the field.
             </p>
           </div>
 
           <div>
-            <h4>Pages</h4>
+            <h4>Explore</h4>
             <div className="footer-links">
-              <Link to="/">Home</Link>
-              <Link to="/services">Services</Link>
+              <Link to="/about">About INPL</Link>
+              <Link to="/what-we-do">What We Do</Link>
+              <Link to="/how-we-work">How We Work</Link>
               <Link to="/political">Political Strategy</Link>
-              <Link to="/gallery">Gallery</Link>
-              <Link to="/contact">Contact</Link>
+              <Link to="/insights">Insights &amp; Work</Link>
+              <Link to="/about#founders">Founders</Link>
             </div>
           </div>
 
           <div>
             <h4>Capabilities</h4>
             <div className="footer-links">
-              <Link to="/services#policy-design">Policy Design</Link>
-              <Link to="/services#delivery">Last-Mile Delivery</Link>
-              <Link to="/services#research">Research &amp; Impact</Link>
-              <Link to="/services#political">Political Strategy</Link>
+              <Link to="/what-we-do#policy-design">Policy Design</Link>
+              <Link to="/what-we-do#delivery">Last-Mile Delivery</Link>
+              <Link to="/what-we-do#research">Research &amp; Impact</Link>
+              <Link to="/political">Political Strategy</Link>
             </div>
           </div>
 

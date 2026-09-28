@@ -86,7 +86,7 @@ export default function Services() {
       </section>
 
       {/* ---------- PROBLEMS ---------- */}
-      <section className="section section--paper">
+      <section className="section section--paper" id="problems">
         <div className="container">
           <div className="section-head reveal">
             <span className="eyebrow">02 · Problems we solve</span>
@@ -112,7 +112,7 @@ export default function Services() {
       </section>
 
       {/* ---------- HOW AN ENGAGEMENT RUNS ---------- */}
-      <section className="section">
+      <section className="section" id="stages">
         <div className="container">
           <div className="section-head reveal">
             <span className="eyebrow">03 · How an engagement runs</span>
@@ -137,7 +137,7 @@ export default function Services() {
       </section>
 
       {/* ---------- ENGAGEMENT MODELS ---------- */}
-      <section className="section section--paper">
+      <section className="section section--paper" id="engagement">
         <div className="container">
           <div className="section-head reveal">
             <span className="eyebrow">04 · Engagement models</span>
@@ -163,7 +163,7 @@ export default function Services() {
       </section>
 
       {/* ---------- WHAT A CLIENT RECEIVES ---------- */}
-      <section className="section">
+      <section className="section" id="client-receives">
         <div className="container">
           <div className="section-head reveal">
             <span className="eyebrow">05 · What a client receives</span>
@@ -195,7 +195,7 @@ export default function Services() {
       </section>
 
       {/* ---------- OWNERSHIP MODEL ---------- */}
-      <section className="section section--paper">
+      <section className="section section--paper" id="ownership">
         <div className="container">
           <div className="section-head reveal">
             <span className="eyebrow">06 · Our operating principle</span>

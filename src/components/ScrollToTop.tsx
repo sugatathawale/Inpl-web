@@ -6,14 +6,22 @@ export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      const el = document.querySelector(hash);
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      return;
+    }
+
+    const id = hash.replace('#', '');
+    let tries = 0;
+    const jump = () => {
+      const el = document.getElementById(id);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
         return;
       }
-    }
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      if (tries++ < 12) requestAnimationFrame(jump);
+    };
+    jump();
   }, [pathname, hash]);
 
   return null;
