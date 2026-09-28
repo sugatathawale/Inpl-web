@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/Icons';
 import { useReveal } from '../components/useReveal';
-import { selectedWork, perspectives } from '../data/content';
+import { selectedWork, perspectives, photoGallery } from '../data/content';
+
+const PREVIEW = photoGallery.slice(0, 8);
 
 export default function Insights() {
   useReveal();
@@ -17,6 +19,26 @@ export default function Insights() {
             Selected strategic work, field stories, and perspectives from the distance between
             policy and people.
           </p>
+        </div>
+      </section>
+
+      <section className="section section--paper section--tight">
+        <div className="container">
+          <div className="section-head reveal">
+            <span className="eyebrow">Field stories</span>
+            <h2>Photographs from the practice.</h2>
+          </div>
+          <div className="photo-strip photo-strip--4">
+            {PREVIEW.map((p) => (
+              <Link className="photo-strip-item reveal" to="/gallery" key={p.src}>
+                <img src={p.src} alt={p.alt} loading="lazy" />
+                <span>{p.label}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="btn-row reveal" style={{ marginTop: 24 }}>
+            <Link className="btn btn-ghost" to="/gallery">Browse full gallery <ArrowRight /></Link>
+          </div>
         </div>
       </section>
 

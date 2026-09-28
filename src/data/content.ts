@@ -144,51 +144,85 @@ export interface GalleryItem {
   meta: [string, string][];
 }
 
+/** Photos from the shared INPL Drive folder — field, workshops, sessions. */
+export interface PhotoItem {
+  src: string;
+  alt: string;
+  label: string;
+  caption: string;
+  tall?: boolean;
+}
+
+export const photoGallery: PhotoItem[] = [
+  { src: '/img/gallery/field-01.jpg', alt: 'INPL leadership in a village setting', label: 'Field', caption: 'On the ground — between institutions and the communities they serve.', tall: true },
+  { src: '/img/gallery/field-02.jpg', alt: 'Field conversation in a rural context', label: 'Field', caption: 'Listening where policy is lived — not only where it is written.', tall: true },
+  { src: '/img/gallery/field-05.jpg', alt: 'Classroom session on voter awareness', label: 'Capacity', caption: 'Civic awareness and capacity building with young citizens.' },
+  { src: '/img/gallery/field-06.jpg', alt: 'Community learning session', label: 'Capacity', caption: 'Ground sessions that turn complex public systems into shared understanding.' },
+  { src: '/img/gallery/field-07.jpg', alt: 'Local engagement workshop', label: 'Workshop', caption: 'Co-creation rooms where community voice meets institutional language.' },
+  { src: '/img/gallery/field-08.jpg', alt: 'Public policy presentation at ISPP', label: 'Perspectives', caption: 'Who tells our stories — and why that changes public policy.' },
+  { src: '/img/gallery/field-09.jpg', alt: 'Strategy workshop with projected data', label: 'Workshop', caption: 'Evidence, numbers and narrative in the same room.' },
+  { src: '/img/gallery/field-10.jpg', alt: 'Participants in a working session', label: 'Workshop', caption: 'Working sessions designed for decision-makers and delivery teams.' },
+  { src: '/img/gallery/field-11.jpg', alt: 'Facilitated group discussion', label: 'Co-create', caption: 'Facilitation that keeps lived experience at the centre of design.' },
+  { src: '/img/gallery/field-12.jpg', alt: 'Presenter explaining impact statistics', label: 'Evidence', caption: 'Surprising realities and statistics — making delivery visible.' },
+  { src: '/img/gallery/field-13.jpg', alt: 'Audience engaged in a seminar', label: 'Workshop', caption: 'Rooms where policy, politics and public experience meet.' },
+  { src: '/img/gallery/field-14.jpg', alt: 'Training and dialogue session', label: 'Capacity', caption: 'Training that strengthens the people who carry programmes forward.' },
+  { src: '/img/gallery/field-15.jpg', alt: 'Interactive working group', label: 'Co-create', caption: 'Design-thinking in practice — not a consultation ritual.' },
+  { src: '/img/gallery/field-16.jpg', alt: 'Community dialogue circle', label: 'Field', caption: 'Structured dialogue before a single recommendation is written.' },
+  { src: '/img/gallery/field-17.jpg', alt: 'Field team engagement', label: 'Field', caption: 'Last-mile presence — where access, trust and documentation meet.' },
+  { src: '/img/gallery/field-18.jpg', alt: 'Seminar presentation in progress', label: 'Workshop', caption: 'From slide to street — connecting strategy with ground reality.' },
+  { src: '/img/gallery/field-19.jpg', alt: 'Leadership briefing session', label: 'Advisory', caption: 'Decision-ready briefings built from field and stakeholder evidence.' },
+  { src: '/img/gallery/field-20.jpg', alt: 'Public engagement meeting', label: 'Connect', caption: 'Public connect that starts with listening, not messaging.' },
+  { src: '/img/gallery/field-21.jpg', alt: 'Participants reviewing materials', label: 'Workshop', caption: 'Artefacts you can hold — plans, maps and frameworks teams can use.' },
+  { src: '/img/gallery/field-22.jpg', alt: 'Field documentation moment', label: 'Field', caption: 'Documentation that makes receipt, not only sanction, visible.' },
+  { src: '/img/gallery/field-03.jpg', alt: 'INPL field and community context', label: 'Field', caption: 'The environments behind the work — people, places and public systems.' },
+  { src: '/img/gallery/field-24.jpg', alt: 'Community session closing', label: 'Field', caption: 'Closing the distance between intent and lived experience.' },
+];
+
 export const galleryItems: GalleryItem[] = [
   {
-    size: 'wide', category: 'field', cover: { type: 'img', src: '/img/img01.jpg' },
+    size: 'wide', category: 'field', cover: { type: 'img', src: '/img/gallery/field-01.jpg' },
     kicker: 'Field · Community consultation', title: 'Listen before you design',
     blurb: 'Communities are not a validation step. They are the starting point for understanding the problem.',
     detail: 'Before a single line of policy architecture is drafted, INPL sits with the people who will live under it. Structured field surveys, stakeholder mapping and focus-group discussions establish the problem as people actually experience it — not as it appears in an administrative file. This is what builds local ownership from the first week of an engagement.',
     meta: [['Stage', '01 · Understand & Own'], ['Deliverable', 'Diagnostic Report']],
   },
   {
-    size: '', category: 'workshop', cover: { type: 'img', src: '/img/img05.jpg' },
+    size: '', category: 'workshop', cover: { type: 'img', src: '/img/gallery/field-09.jpg' },
     kicker: 'Co-creation · Design workshop', title: 'Translate evidence into design',
     blurb: 'Field observations, administrative constraints and data become a decision-ready proposition.',
     detail: 'Design-thinking workshops bring communities, practitioners and institutions into the same room and the same solution process — rather than presenting a finished plan for review. The output is a solution blueprint that carries both administrative feasibility and ground credibility.',
     meta: [['Stage', '02 · Co-create'], ['Deliverable', 'Solution Blueprint']],
   },
   {
-    size: '', category: 'data', cover: { type: 'img', src: '/img/img07.jpg' },
+    size: '', category: 'data', cover: { type: 'img', src: '/img/gallery/field-12.jpg' },
     kicker: 'Data · Monitoring systems', title: 'Measure what reaches people',
     blurb: 'Delivery needs evidence, feedback and learning — not only an activity report.',
     detail: 'We build monitoring around access, receipt, verification, feedback and attribution. Real-time delivery data, field verification and social audits reveal where a system needs to adapt — so a policy can correct itself while it is still running.',
     meta: [['Stage', '05 · Monitor & Iterate'], ['Deliverable', 'Adaptive Policy']],
   },
   {
-    size: '', category: 'data', cover: { type: 'img', src: '/img/img09.jpg' },
+    size: '', category: 'data', cover: { type: 'img', src: '/img/gallery/field-08.jpg' },
     kicker: 'Evidence · Analysis & reporting', title: 'The evidence base for a decision',
     blurb: 'Quantitative analysis, survey findings and spatial mapping organised around the decision that has to be made.',
     detail: 'Research has little value if it does not change a decision. We organise field evidence, citizen surveys and quantitative analysis into concise issue briefs and leadership notes — answering what is changing, where, who is experiencing it and what leadership should do about it.',
     meta: [['Capability', 'Research, Data & Impact'], ['Method', 'PRA · FGDs · Surveys']],
   },
   {
-    size: '', category: 'field', cover: { type: 'img', src: '/img/img06.jpg' },
+    size: '', category: 'field', cover: { type: 'img', src: '/img/gallery/field-02.jpg' },
     kicker: 'Last mile · Doorstep delivery', title: 'Design for delivery',
     blurb: 'The operational layer matters: access, frontline capacity, documentation and implementation.',
     detail: 'A scheme can be sanctioned and still remain inaccessible. We map the friction between eligibility, documentation, frontline systems and actual receipt — then design camp models, Seva Kendra pathways and cadre capacity so the benefit reaches the intended person.',
     meta: [['Capability', 'Delivery & Last-Mile Execution'], ['Focus', 'Identify → Enable → Deliver']],
   },
   {
-    size: '', category: 'comms', cover: { type: 'img', src: '/img/img08.jpg' },
+    size: '', category: 'comms', cover: { type: 'img', src: '/img/gallery/field-05.jpg' },
     kicker: 'Communication · Public connect', title: 'Make public work understandable',
     blurb: 'Communication built around public needs and the citizen journey — not communication for its own sake.',
     detail: 'Attribution is an overlooked part of public service delivery. When a citizen does not know what they received, from which scheme and why, delivery has happened but public value has not been registered. We build narrative strategy, public connect and communication systems around what was actually delivered.',
     meta: [['Capability', 'Communication & Political Strategy'], ['Focus', 'Audience → Narrative → Channels']],
   },
   {
-    size: '', category: 'institution', cover: { type: 'img', src: '/img/img04.jpg' },
+    size: '', category: 'institution', cover: { type: 'img', src: '/img/gallery/field-10.jpg' },
     kicker: 'Institutions · Governance', title: 'Where decisions get sanctioned',
     blurb: 'Budget, authority, administrative reach and the policy frameworks that determine what can actually be approved.',
     detail: 'Institutions are the problem brokers in our operating model — they hold budget, authority and administrative reach. INPL’s translation work turns lived experience into administrative language that an institution can act on, and administrative intent into something people can actually use.',

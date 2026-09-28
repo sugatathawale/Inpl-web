@@ -8,17 +8,12 @@ export default function Footer() {
           <div>
             <div className="brand">
               <img
-                className="brand-icon brand-icon--footer"
-                src="/img/logo-icon.png"
-                alt=""
-                width={192}
+                className="brand-logo brand-logo--footer"
+                src="/img/logo.png"
+                alt="INPL — Impact Niti Policy Lab"
+                width={272}
                 height={192}
-                aria-hidden="true"
               />
-              <span className="brand-text">
-                <span className="brand-name">INPL</span>
-                <span className="brand-sub">Policy · Governance · Political Strategy</span>
-              </span>
             </div>
             <p className="footer-about">
               From voice to decision. From policy to delivery. From delivery to impact.

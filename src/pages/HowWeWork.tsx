@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/Icons';
 import { useReveal } from '../components/useReveal';
-import { steps, models, clientReceives } from '../data/content';
+import { steps, models, clientReceives, photoGallery } from '../data/content';
 
 const STANDARD = [
   ['01', 'Identify', 'Who is eligible? Map households and stakeholders against the actual criteria.'],
@@ -32,26 +32,35 @@ const CLIENTS = [
   },
 ];
 
+const HOW_PHOTOS = photoGallery.filter((_, i) => [0, 1, 2, 4, 6, 8, 9, 11].includes(i));
+const HEAD_IMG = photoGallery[11]?.src ?? '/img/gallery/field-12.jpg';
+
 export default function HowWeWork() {
   useReveal();
 
   return (
     <main>
       <section className="page-head">
-        <div className="container">
-          <div className="crumb"><Link to="/">Home</Link><i>/</i>How We Work</div>
-          <span className="eyebrow">How we work</span>
-          <h1>A project has a beginning, a system, and a feedback loop.</h1>
-          <p className="lede">
-            We don&apos;t treat research, policy design, and implementation as separate departments.
-            Each stage produces an output that becomes the input for the next.
-          </p>
+        <div className="container page-head-grid">
+          <div>
+            <div className="crumb"><Link to="/">Home</Link><i>/</i>How We Work</div>
+            <span className="eyebrow">How we work</span>
+            <h1>A project has a beginning, a system, and a feedback loop.</h1>
+            <p className="lede">
+              We don&apos;t treat research, policy design, and implementation as separate departments.
+              Each stage produces an output that becomes the input for the next.
+            </p>
+          </div>
+          <figure className="page-head-photo reveal">
+            <img src={HEAD_IMG} alt="INPL engagement session with data and delivery focus" />
+            <figcaption>Six stages — from diagnosis to artefacts you can hold</figcaption>
+          </figure>
         </div>
       </section>
 
       <section className="section" id="stages">
         <div className="container">
-          <div className="section-head reveal">
+          <div className="section-head section-head--wide reveal">
             <span className="eyebrow">01 · Six stages</span>
             <h2>Six stages. Six things you can hold.</h2>
             <p className="lede">
@@ -72,9 +81,40 @@ export default function HowWeWork() {
         </div>
       </section>
 
-      <section className="section section--paper" id="engagement">
+      <section className="section section--paper" id="gallery">
         <div className="container">
-          <div className="section-head reveal">
+          <div className="section-head section-head--wide reveal">
+            <span className="eyebrow">In the field</span>
+            <h2>What the stages look like on the ground.</h2>
+            <p className="lede">
+              Workshops, field visits and public sessions — the rooms and places where diagnosis,
+              co-creation and delivery actually happen.
+            </p>
+          </div>
+          <div className="photo-masonry photo-masonry--tight">
+            {HOW_PHOTOS.map((p) => (
+              <Link
+                className={`photo-tile reveal${p.tall ? ' tall' : ''}`}
+                to="/gallery"
+                key={p.src}
+              >
+                <img src={p.src} alt={p.alt} loading="lazy" />
+                <span className="photo-meta">
+                  <span className="photo-label">{p.label}</span>
+                  <span className="photo-cap">{p.caption}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className="btn-row reveal" style={{ marginTop: 28 }}>
+            <Link className="btn btn-ghost" to="/gallery">Open the full gallery <ArrowRight /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="engagement">
+        <div className="container">
+          <div className="section-head section-head--wide reveal">
             <span className="eyebrow">02 · Engagement models</span>
             <h2>Four ways to bring INPL in.</h2>
             <p className="lede">
@@ -96,9 +136,9 @@ export default function HowWeWork() {
         </div>
       </section>
 
-      <section className="section" id="client-receives">
+      <section className="section section--paper" id="client-receives">
         <div className="container">
-          <div className="section-head reveal">
+          <div className="section-head section-head--wide reveal">
             <span className="eyebrow">03 · What a client receives</span>
             <h2>From conversation to something the institution can use.</h2>
             <p className="lede">
@@ -146,9 +186,9 @@ export default function HowWeWork() {
         </div>
       </section>
 
-      <section className="section section--paper" id="clients">
+      <section className="section" id="clients">
         <div className="container">
-          <div className="section-head reveal">
+          <div className="section-head section-head--wide reveal">
             <span className="eyebrow">05 · Who we work with</span>
             <h2>Built for institutions that have to make public decisions work.</h2>
           </div>

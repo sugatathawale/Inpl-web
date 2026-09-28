@@ -37,6 +37,7 @@ const NAV: NavItem[] = [
     to: '/how-we-work',
     children: [
       { label: 'Six Stages', to: '/how-we-work#stages' },
+      { label: 'Field Gallery', to: '/how-we-work#gallery' },
       { label: 'Engagement Models', to: '/how-we-work#engagement' },
       { label: 'What a Client Receives', to: '/how-we-work#client-receives' },
       { label: 'INPL Standard', to: '/how-we-work#standard' },
@@ -149,17 +150,12 @@ export default function Nav() {
         <div className="container">
           <Link className="brand" to="/" aria-label="Impact Niti Policy Lab — home">
             <img
-              className="brand-icon"
-              src="/img/logo-icon.png"
-              alt=""
-              width={192}
+              className="brand-logo"
+              src="/img/logo.png"
+              alt="INPL — Impact Niti Policy Lab"
+              width={272}
               height={192}
-              aria-hidden="true"
             />
-            <span className="brand-text">
-              <span className="brand-name">INPL</span>
-              <span className="brand-sub">Impact Niti Policy Lab</span>
-            </span>
           </Link>
 
           <nav className="nav-links" aria-label="Primary">

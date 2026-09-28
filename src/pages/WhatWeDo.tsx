@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/Icons';
 import { useReveal } from '../components/useReveal';
-import { capabilities, problems } from '../data/content';
+import { capabilities, problems, photoGallery } from '../data/content';
+
+const HEAD_IMG = photoGallery[8]?.src ?? '/img/gallery/field-09.jpg';
 
 export default function WhatWeDo() {
   useReveal();
@@ -9,20 +11,26 @@ export default function WhatWeDo() {
   return (
     <main>
       <section className="page-head">
-        <div className="container">
-          <div className="crumb"><Link to="/">Home</Link><i>/</i>What We Do</div>
-          <span className="eyebrow">What we do</span>
-          <h1>Six capabilities. One connected delivery chain.</h1>
-          <p className="lede">
-            Most clients enter through one practice and stay for two. The chain is the product —
-            from policy design and delivery to research, communication and capacity building.
-          </p>
+        <div className="container page-head-grid">
+          <div>
+            <div className="crumb"><Link to="/">Home</Link><i>/</i>What We Do</div>
+            <span className="eyebrow">What we do</span>
+            <h1>Six capabilities. One connected delivery chain.</h1>
+            <p className="lede">
+              Most clients enter through one practice and stay for two. The chain is the product —
+              from policy design and delivery to research, communication and capacity building.
+            </p>
+          </div>
+          <figure className="page-head-photo reveal">
+            <img src={HEAD_IMG} alt="INPL workshop and strategy session" />
+            <figcaption>Capability in practice — workshops that connect evidence to delivery</figcaption>
+          </figure>
         </div>
       </section>
 
       <section className="section" id="capabilities">
         <div className="container">
-          <div className="section-head reveal">
+          <div className="section-head section-head--wide reveal">
             <span className="eyebrow">01 · Capabilities</span>
             <h2>Six capabilities that connect, not silos.</h2>
             <p className="lede">
@@ -31,32 +39,32 @@ export default function WhatWeDo() {
             </p>
           </div>
 
-          {capabilities.map((c) => (
-            <article className="svc reveal" id={c.id} key={c.id}>
-              <span className="svc-num">{c.num}</span>
-              <div className="svc-body">
-                <div>
-                  <h2>{c.title}</h2>
-                  <p className="svc-tagline">{c.tagline}</p>
-                  <p>{c.body}</p>
-                </div>
-                <div className="svc-side">
-                  <div className="svc-detail">
-                    <strong>What we produce</strong>{c.produces}
+          <div className="cap-card-grid">
+            {capabilities.map((c) => (
+              <article className="cap-card reveal" id={c.id} key={c.id}>
+                <span className="cap-card-num">{c.num}</span>
+                <h3>{c.title}</h3>
+                <p className="cap-card-tag">{c.tagline}</p>
+                <p>{c.body}</p>
+                <div className="cap-card-meta">
+                  <div>
+                    <strong>Produces</strong>
+                    <span>{c.produces}</span>
                   </div>
-                  <div className="svc-detail">
-                    <strong>Typical entry point</strong>{c.entry}
+                  <div>
+                    <strong>Entry</strong>
+                    <span>{c.entry}</span>
                   </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="section section--paper" id="problems">
         <div className="container">
-          <div className="section-head reveal">
+          <div className="section-head section-head--wide reveal">
             <span className="eyebrow">02 · Problems we solve</span>
             <h2>Start with the problem. Not the service.</h2>
             <p className="lede">
@@ -77,9 +85,9 @@ export default function WhatWeDo() {
         </div>
       </section>
 
-      <section className="section section--paper" id="ownership">
+      <section className="section" id="ownership">
         <div className="container">
-          <div className="section-head reveal">
+          <div className="section-head section-head--wide reveal">
             <span className="eyebrow">03 · Problem Ownership Model</span>
             <h2>The Problem Ownership Model</h2>
             <p className="lede">

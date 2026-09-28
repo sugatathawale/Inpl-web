@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/Icons';
 import { useReveal } from '../components/useReveal';
-import { capabilities } from '../data/content';
+import { capabilities, photoGallery } from '../data/content';
 
 const RIBBON = [
   'Co-create', 'Execute', 'Amplify',
@@ -15,6 +15,8 @@ const GATES = [
   { to: '/political', num: '04', title: 'Political Strategy', body: 'Leadership, intelligence, constituency and campaign systems.' },
   { to: '/insights', num: '05', title: 'Insights & Work', body: 'Selected strategic work, field stories and perspectives.' },
 ];
+
+const PREVIEW = photoGallery.filter((_, i) => [0, 1, 4, 6, 8, 11].includes(i));
 
 export default function Home() {
   useReveal();
@@ -37,7 +39,7 @@ export default function Home() {
             </p>
             <div className="btn-row">
               <Link className="btn btn-primary" to="/how-we-work">See how we work <ArrowRight /></Link>
-              <Link className="btn btn-ghost" to="/insights">See our work</Link>
+              <Link className="btn btn-ghost" to="/gallery">See our work</Link>
             </div>
           </div>
         </div>
@@ -50,6 +52,29 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      <section className="section section--paper">
+        <div className="container">
+          <div className="section-head reveal">
+            <span className="eyebrow">From the field</span>
+            <h2>Where the work actually happens.</h2>
+            <p className="lede">
+              A glimpse of field visits, workshops and public sessions — browse the full gallery for more.
+            </p>
+          </div>
+          <div className="photo-strip">
+            {PREVIEW.map((p) => (
+              <Link className="photo-strip-item reveal" to="/gallery" key={p.src}>
+                <img src={p.src} alt={p.alt} loading="lazy" />
+                <span>{p.label}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="btn-row reveal" style={{ marginTop: 28 }}>
+            <Link className="btn btn-ghost" to="/gallery">Open the gallery <ArrowRight /></Link>
+          </div>
+        </div>
+      </section>
 
       <section className="section">
         <div className="container">
