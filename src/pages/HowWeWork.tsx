@@ -32,8 +32,8 @@ const CLIENTS = [
   },
 ];
 
-const HOW_PHOTOS = photoGallery.filter((_, i) => [0, 1, 2, 4, 6, 8, 9, 11].includes(i));
-const HEAD_IMG = photoGallery[11]?.src ?? '/img/gallery/field-12.jpg';
+const HOW_PHOTOS = photoGallery.filter((_, i) => [0, 4, 5, 11, 20, 23, 1, 6].includes(i));
+const HEAD_IMG = photoGallery[5]?.src ?? '/img/gallery/field-10.jpg';
 
 export default function HowWeWork() {
   useReveal();

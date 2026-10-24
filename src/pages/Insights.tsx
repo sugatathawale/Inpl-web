@@ -3,7 +3,7 @@ import { ArrowRight } from '../components/Icons';
 import { useReveal } from '../components/useReveal';
 import { selectedWork, perspectives, photoGallery } from '../data/content';
 
-const PREVIEW = photoGallery.slice(0, 8);
+const PREVIEW = photoGallery.filter((_, i) => [0, 4, 5, 11, 17, 20, 23, 1].includes(i));
 
 export default function Insights() {
   useReveal();

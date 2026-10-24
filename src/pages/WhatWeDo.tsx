@@ -3,7 +3,7 @@ import { ArrowRight } from '../components/Icons';
 import { useReveal } from '../components/useReveal';
 import { capabilities, problems, photoGallery } from '../data/content';
 
-const HEAD_IMG = photoGallery[8]?.src ?? '/img/gallery/field-09.jpg';
+const HEAD_IMG = photoGallery[4]?.src ?? '/img/gallery/field-09.jpg';
 
 export default function WhatWeDo() {
   useReveal();

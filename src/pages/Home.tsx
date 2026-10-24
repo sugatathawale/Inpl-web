@@ -16,7 +16,7 @@ const GATES = [
   { to: '/insights', num: '05', title: 'Insights & Work', body: 'Selected strategic work, field stories and perspectives.' },
 ];
 
-const PREVIEW = photoGallery.filter((_, i) => [0, 1, 4, 6, 8, 11].includes(i));
+const PREVIEW = photoGallery.filter((_, i) => [0, 4, 5, 11, 20, 23].includes(i));
 
 export default function Home() {
   useReveal();
