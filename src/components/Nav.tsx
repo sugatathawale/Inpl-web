@@ -201,7 +201,16 @@ export default function Nav() {
           </nav>
 
           <div className="nav-cta">
-            <Link className="btn btn-primary" to="/contact">Start a Conversation</Link>
+            {/* <Link className="btn btn-primary" to="/contact">Start a Conversation</Link> */}
+            <a
+              className="btn btn-primary"
+              href="https://wa.me/918208382708?text=Hi%2C%20should%20we%20connect%3F"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Start a Conversation
+            </a>
+                      
             <button
               className={`nav-toggle${open ? ' open' : ''}`}
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -245,9 +254,15 @@ export default function Nav() {
               </div>
             );
           })}
-          <Link className="btn btn-primary" to="/contact" onClick={() => setOpen(false)}>
+          <a
+            className="btn btn-primary"
+            href="https://wa.me/918208382708?text=Hi%2C%20should%20we%20connect%3F"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+          >
             Start a Conversation
-          </Link>
+          </a>
         </div>
       </div>
     </>
