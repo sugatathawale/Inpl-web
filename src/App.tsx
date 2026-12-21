@@ -1,7 +1,10 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import LogoIntro from './components/fx/LogoIntro';
+import { useScrollFx } from './components/fx/useScrollFx';
+import { useCardTilt } from './components/fx/useCardTilt';
 import Home from './pages/Home';
 import About from './pages/About';
 import WhatWeDo from './pages/WhatWeDo';
@@ -12,8 +15,14 @@ import Political from './pages/Political';
 import Contact from './pages/Contact';
 
 export default function App() {
+  const { pathname } = useLocation();
+  /* Site-wide motion: heading reveals, count-ups, parallax, and 3D card tilt. */
+  useScrollFx(pathname);
+  useCardTilt();
+
   return (
     <>
+      <LogoIntro />
       <ScrollToTop />
       <Nav />
       <Routes>

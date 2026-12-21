@@ -1,0 +1,14 @@
+/* Auto-scrolling field gallery — hover or focus pauses the movement. ------- */
+.photo-carousel{position:relative;overflow:hidden;padding:3px 0 2px;}
+.photo-carousel__viewport{overflow:hidden;margin-inline:-2px;padding:0 2px;}
+.photo-carousel__track{display:flex;gap:clamp(14px,1.6vw,22px);width:max-content;animation:field-carousel 38s linear infinite;will-change:transform;}
+.photo-carousel:hover .photo-carousel__track,.photo-carousel:focus-within .photo-carousel__track{animation-play-state:paused;}
+.photo-carousel__card{flex:0 0 min(62vw,720px);position:relative;overflow:hidden;border-radius:var(--r-lg);border:1px solid var(--line);aspect-ratio:16/8;background:var(--ink-2);box-shadow:var(--shadow-sm);transition:transform .35s var(--ease),box-shadow .35s var(--ease);}
+.photo-carousel__card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}.photo-carousel__card:focus-visible{outline:3px solid var(--ember);outline-offset:3px;}
+.photo-carousel__card img{height:100%;width:100%;object-fit:cover;transition:transform .6s var(--ease);}.photo-carousel__card:hover img{transform:scale(1.04);}
+.photo-carousel__card::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(8,38,41,.83));}
+.photo-carousel__card span{position:absolute;z-index:1;left:20px;bottom:16px;color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.55);}
+.photo-carousel__hint{margin:14px 0 0;display:flex;align-items:center;gap:9px;font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--muted-2);}.photo-carousel__hint::before{content:"";width:22px;height:1px;background:var(--ember);}
+@keyframes field-carousel{to{transform:translateX(calc(-50% - clamp(7px, .8vw, 11px)));}}
+@media (max-width:760px){.photo-carousel__card{flex-basis:84vw;aspect-ratio:4/3;}.photo-carousel__hint{font-size:.58rem;}}
+@media (prefers-reduced-motion:reduce){.photo-carousel__track{animation:none;}.photo-carousel__hint{display:none;}}

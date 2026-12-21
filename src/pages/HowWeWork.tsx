@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/Icons';
 import { useReveal } from '../components/useReveal';
+import StageRoute from '../components/fx/StageRoute';
 import { steps, models, clientReceives, photoGallery } from '../data/content';
 
 const STANDARD = [
@@ -68,16 +69,7 @@ export default function HowWeWork() {
               you cannot inspect.
             </p>
           </div>
-          <div className="steps">
-            {steps.map((s) => (
-              <article className="step reveal" key={s.tag}>
-                <span className="step-tag">{s.tag}</span>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-                <div className="step-out"><em>Output →</em> {s.output}</div>
-              </article>
-            ))}
-          </div>
+          <StageRoute steps={steps} />
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { WHATSAPP_URL } from '../data/contact';
 
 type NavItem = {
   label: string;
@@ -90,8 +91,10 @@ export default function Nav() {
     }
   };
 
-  const openMenu = (label: string) => {
+  const openMenu = (label: string, item?: HTMLElement) => {
     clearClose();
+    /* Right-anchored menus need to know where the tab's centre is so the caret points at it. */
+    if (item) item.style.setProperty('--caret-x', `${item.offsetWidth / 2}px`);
     setOpenDesktop(label);
   };
 
@@ -166,28 +169,29 @@ export default function Nav() {
                 <div
                   className={`nav-item${isOpen ? ' open' : ''}${active ? ' active' : ''}`}
                   key={item.label}
-                  onMouseEnter={() => openMenu(item.label)}
+                  onMouseEnter={(e) => openMenu(item.label, e.currentTarget)}
                   onMouseLeave={scheduleClose}
+                  onFocus={(e) => openMenu(item.label, e.currentTarget)}
+                  onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) scheduleClose(); }}
                 >
                   <Link
                     to={item.to}
                     className="nav-trigger"
                     aria-expanded={isOpen}
-                    aria-haspopup="true"
                     onClick={() => setOpenDesktop(null)}
                   >
                     {item.label}
                     <svg className="nav-chevron" viewBox="0 0 12 12" aria-hidden="true">
-                      <path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M3 4.75 L6 7.75 L9 4.75" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </Link>
-                  <div className="nav-dropdown" role="menu">
+                  <div className="nav-dropdown">
                     <div className="nav-dropdown-panel">
                       {item.children.map((child) => (
                         <Link
                           key={child.label}
                           to={child.to}
-                          role="menuitem"
+                          tabIndex={isOpen ? 0 : -1}
                           onClick={() => setOpenDesktop(null)}
                         >
                           {child.label}
@@ -204,7 +208,7 @@ export default function Nav() {
             {/* <Link className="btn btn-primary" to="/contact">Start a Conversation</Link> */}
             <a
               className="btn btn-primary"
-              href="https://wa.me/918208382708?text=Hi%2C%20should%20we%20connect%3F"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -256,7 +260,7 @@ export default function Nav() {
           })}
           <a
             className="btn btn-primary"
-            href="https://wa.me/918208382708?text=Hi%2C%20should%20we%20connect%3F"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
