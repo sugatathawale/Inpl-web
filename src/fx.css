@@ -56,7 +56,7 @@
 @media (prefers-reduced-motion:reduce){.cap-rail__track{transition:none;}}
 
 /* ---------- 3D cover-flow ---------- */
-.coverflow{position:relative;outline:none;}
+.coverflow{position:relative;outline:none;overflow-x:clip;overflow-y:visible;padding-block:6px;}
 .coverflow__stage{position:relative;height:clamp(260px,34vw,430px);perspective:1400px;transform-style:preserve-3d;cursor:grab;touch-action:pan-y;}
 .coverflow__stage:active{cursor:grabbing;}
 .coverflow__card{position:absolute;left:50%;top:0;width:min(62%,640px);height:100%;margin-left:calc(min(62%,640px) / -2);overflow:hidden;border-radius:var(--r-lg);background:var(--ink-2);box-shadow:0 30px 50px -20px rgba(8,38,41,.5);transform-style:preserve-3d;}
@@ -75,7 +75,23 @@
 .coverflow__dots button{width:8px;height:8px;border-radius:100px;background:var(--line-2);transition:width .35s var(--ease),background .35s;}
 .coverflow__dots button.is-active{width:26px;background:var(--ember);}
 .coverflow__arrow:focus-visible,.coverflow__dots button:focus-visible,.coverflow__meta a:focus-visible{outline:2.5px solid var(--ember);outline-offset:3px;}
-@media (max-width:760px){.coverflow__card{width:78%;margin-left:-39%;}}
+@media (max-width:760px){
+  .coverflow__stage{height:clamp(220px,62vw,340px);}
+  .coverflow__card{width:80%;margin-left:-40%;}
+  .coverflow__meta{padding:34px 14px 12px;}
+  .coverflow__meta span{font-size:.62rem;letter-spacing:.12em;}
+  .coverflow__controls{gap:12px;margin-top:16px;}
+  .coverflow__dots{gap:6px;}
+}
+/* Phones: give the small dots a finger-sized hit area and keep globe labels readable. */
+@media (max-width:760px){
+  .coverflow__dots button{position:relative;}
+  .coverflow__dots button::after{content:"";position:absolute;inset:-14px -4px;}
+  .coverflow__arrow{width:44px;height:44px;}
+  .hero-scene__label{font-size:.62rem;padding:5px 10px;}
+  .hero-scene .hero-chip{font-size:.64rem;}
+  .cap3d__actions button,.cap3d__actions a{padding-block:10px;}
+}
 
 /* ---------- Magnetic CTA ---------- */
 .magnetic{position:relative;overflow:visible;padding:18px 34px;font-size:.95rem;}
